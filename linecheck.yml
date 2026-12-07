@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/tupe12334/linecheck/main/schema/linecheck.schema.json
+
+rules:
+  - pattern: "**/*.{js,mjs}"
+    warn: 200
+    warn_message: "Getting long; consider splitting into smaller modules"
+    error: 400
+    error_message: "Too large to review easily; split this file before merging"
+  - pattern: "**/*.md"
+    warn: 300
+    error: 600
+
+exclude:
+  - "pnpm-lock.yaml"
+  - "CHANGELOG.md"
+  - "node_modules/**"
